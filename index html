@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JELITA KENCANA – Koleksi Busana Eksklusif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage:     #94A684;
+            --moss:     #606C5D;
+            --rose:     #D4ADAD;
+            --sand:     #E8E2DA;
+            --blush:    #FAF6F2;
+            --charcoal: #2C3333;
+            --gold:     #C5A358;
+            --cream:    #F5EFE8;
+            --white:    #FFFFFF;
+            --dark:     #1A1E1A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--white);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ─── LOADER ─── */
+        .loader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--dark);
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 1.5rem;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem; font-weight: 300;
+            color: var(--white); letter-spacing: 0.3em;
+            animation: pulse 1.5s ease infinite;
+        }
+        .loader-logo span { color: var(--rose); font-style: italic; }
+        .loader-bar {
+            width: 120px; height: 1px;
+            background: rgba(255,255,255,0.2);
+            position: relative; overflow: hidden;
+        }
+        .loader-bar::after {
+            content: ''; position: absolute; inset: 0;
+            background: var(--rose);
+            animation: load 1.5s ease forwards;
+        }
+        @keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+        /* ─── NAVBAR ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(232,226,218,0.8);
+            padding: 0 5%;
+            height: 78px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem; font-weight: 600;
+            color: var(--charcoal); text-decoration: none;
+            letter-spacing: 0.15em; text-transform: uppercase;
+        }
+        .logo span { color: var(--rose); font-style: italic; }
+
+        .nav-links { display: flex; list-style: none; gap: 3rem; }
+        .nav-links a {
+            text-decoration: none; font-size: 0.72rem;
+            font-weight: 400; color: var(--charcoal);
+            letter-spacing: 0.18em; text-transform: uppercase;
+            position: relative; transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+            height: 1px; background: var(--rose);
+            transform: scaleX(0); transition: transform 0.3s;
+        }
+        .nav-links a:hover { color: var(--rose); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        .cart-btn {
+            position: relative; cursor: pointer;
+            background: none; border: none; padding: 4px;
+        }
+        .cart-btn svg { width: 22px; stroke: var(--moss); transition: stroke 0.3s; }
+        .cart-btn:hover svg { stroke: var(--rose); }
+        .cart-badge {
+            position: absolute; top: -6px; right: -6px;
+            background: var(--rose); color: white;
+            font-size: 0.58rem; border-radius: 50%;
+            width: 17px; height: 17px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 500;
+        }
+
+        /* ─── HERO ─── */
+        #home {
+            min-height: 100vh;
+            display: grid; grid-template-columns: 1fr 1fr;
+            padding-top: 78px;
+            background: var(--blush);
+        }
+
+        .hero-left {
+            display: flex; flex-direction: column;
+            justify-content: center; padding: 80px 5% 80px 8%;
+        }
+
+        .hero-tag {
+            font-size: 0.68rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--sage);
+            margin-bottom: 2rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .hero-tag::before {
+            content: ''; display: inline-block;
+            width: 40px; height: 1px; background: var(--sage);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 5.5vw, 6rem);
+            line-height: 0.95; font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 2.5rem;
+        }
+        .hero-title em {
+            font-style: italic; color: var(--rose);
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 0.92rem; color: var(--moss);
+            max-width: 420px; margin-bottom: 3.5rem;
+            font-weight: 300; line-height: 1.9;
+        }
+
+        .hero-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+        .btn-primary {
+            background: var(--charcoal); color: white;
+            padding: 1.1rem 2.8rem;
+            text-decoration: none; text-transform: uppercase;
+            font-size: 0.72rem; letter-spacing: 0.2em;
+            font-family: 'Jost', sans-serif;
+            transition: all 0.35s; border: 1px solid var(--charcoal);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: transparent; color: var(--charcoal);
+        }
+
+        .btn-ghost {
+            background: transparent; color: var(--moss);
+            padding: 1.1rem 2.2rem;
+            text-decoration: none; text-transform: uppercase;
+            font-size: 0.72rem; letter-spacing: 0.2em;
+            font-family: 'Jost', sans-serif;
+            transition: all 0.35s; border: 1px solid var(--rose);
+            display: inline-block;
+        }
+        .btn-ghost:hover { background: var(--rose); color: white; }
+
+        .hero-right {
+            position: relative; overflow: hidden;
+        }
+        .hero-right img {
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center top;
+            display: block;
+            transition: transform 8s ease;
+        }
+        .hero-right:hover img { transform: scale(1.04); }
+
+        .hero-overlay {
+            position: absolute; bottom: 2.5rem; left: 2.5rem;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(8px);
+            padding: 1.2rem 1.8rem;
+        }
+        .hero-overlay p { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--moss); }
+        .hero-overlay strong { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; display: block; }
+
+        /* ─── MARQUEE ─── */
+        .marquee-wrap {
+            background: var(--moss); overflow: hidden;
+            padding: 1.1rem 0;
+        }
+        .marquee-track {
+            display: flex; gap: 3rem;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+        .marquee-track span {
+            color: var(--cream); font-size: 0.68rem;
+            letter-spacing: 0.25em; text-transform: uppercase;
+            font-weight: 300;
+        }
+        .marquee-dot { color: var(--rose) !important; }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ─── FEATURED PRODUCTS ─── */
+        #products { padding: 120px 5%; background: var(--white); }
+
+        .section-header {
+            display: flex; align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 5rem;
+        }
+        .section-eyebrow {
+            font-size: 0.68rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--sage);
+            margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            font-weight: 300; line-height: 1;
+            color: var(--charcoal);
+        }
+        .section-title em { font-style: italic; color: var(--rose); }
+        .section-link {
+            font-size: 0.72rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--moss);
+            text-decoration: none;
+            border-bottom: 1px solid var(--rose);
+            padding-bottom: 2px; transition: color 0.3s;
+        }
+        .section-link:hover { color: var(--rose); }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1300px; margin: 0 auto;
+        }
+
+        .product-card {
+            position: relative;
+            animation: fadeUp 0.6s ease both;
+        }
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.3s; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-img-wrap {
+            position: relative; overflow: hidden;
+            aspect-ratio: 3/4;
+            margin-bottom: 1.2rem;
+            background: var(--cream);
+        }
+        .product-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: top;
+            transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+        .product-badge {
+            position: absolute; top: 1rem; left: 1rem;
+            background: var(--rose); color: white;
+            font-size: 0.6rem; letter-spacing: 0.15em;
+            text-transform: uppercase; padding: 0.3rem 0.7rem;
+            font-weight: 500;
+        }
+
+        .product-actions {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(44,51,51,0.9);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            display: flex; gap: 0.7rem;
+        }
+        .product-card:hover .product-actions { transform: translateY(0); }
+
+        .product-category {
+            font-size: 0.6rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--sage);
+            margin-bottom: 0.4rem;
+        }
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem; font-weight: 400;
+            margin-bottom: 0.4rem; line-height: 1.2;
+        }
+        .product-price {
+            font-size: 0.85rem; color: var(--rose);
+            font-weight: 400; letter-spacing: 0.05em;
+        }
+        .price-original {
+            color: var(--moss); text-decoration: line-through;
+            font-size: 0.75rem; opacity: 0.6; margin-right: 0.4rem;
+        }
+
+        .btn-add {
+            flex: 1; background: var(--rose); color: white;
+            border: none; padding: 0.7rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.65rem; letter-spacing: 0.15em;
+            text-transform: uppercase; cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-add:hover { background: var(--sage); }
+
+        .btn-wish {
+            background: none; border: 1px solid rgba(255,255,255,0.3);
+            color: white; padding: 0.7rem 0.9rem;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .btn-wish:hover { background: white; color: var(--charcoal); }
+        .btn-wish svg { width: 16px; stroke: currentColor; display: block; }
+
+        /* ─── CATEGORY BANDS ─── */
+        #kategori { padding: 100px 5%; background: var(--cream); }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 1300px; margin: 0 auto;
+        }
+
+        .cat-card {
+            position: relative; overflow: hidden; cursor: pointer;
+        }
+        .cat-card img {
+            width: 100%; height: 480px;
+            object-fit: cover; object-position: top;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+        }
+        .cat-card:hover img { transform: scale(1.06); }
+        .cat-card:first-child img { height: 480px; }
+        .cat-card:not(:first-child) img { height: 220px; }
+
+        .cat-sub-grid { display: grid; gap: 1.5rem; }
+
+        .cat-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(28,35,28,0.75) 0%, transparent 55%);
+            display: flex; flex-direction: column;
+            justify-content: flex-end; padding: 2rem 1.8rem;
+        }
+        .cat-overlay span {
+            font-size: 0.6rem; letter-spacing: 0.25em;
+            text-transform: uppercase; color: rgba(255,255,255,0.7);
+            margin-bottom: 0.4rem;
+        }
+        .cat-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem; font-weight: 300; color: white;
+            line-height: 1;
+        }
+        .cat-overlay a {
+            color: var(--rose); font-size: 0.65rem;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            text-decoration: none; margin-top: 0.8rem;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+        .cat-overlay a:hover { gap: 0.9rem; }
+
+        /* ─── ABOUT / FILOSOFI ─── */
+        #about {
+            padding: 120px 5%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8rem; align-items: center;
+            background: var(--blush);
+            max-width: 100%;
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+        .about-img-wrap img {
+            width: 100%; aspect-ratio: 4/5;
+            object-fit: cover; display: block;
+        }
+        .about-accent {
+            position: absolute; bottom: -2rem; right: -2rem;
+            width: 180px; height: 180px;
+            border: 2px solid var(--rose); z-index: -1;
+        }
+        .about-stats {
+            position: absolute; top: 2rem; right: -3rem;
+            background: white; padding: 1.5rem 2rem;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        }
+        .about-stats strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem; display: block; color: var(--rose);
+            line-height: 1;
+        }
+        .about-stats p { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--moss); }
+
+        .about-text {}
+        .about-text .section-eyebrow { margin-bottom: 1rem; }
+        .about-text .section-title { margin-bottom: 2rem; }
+        .about-text p {
+            font-size: 0.92rem; color: var(--moss);
+            font-weight: 300; line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        .values-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.5rem 0; }
+        .value-item {
+            display: flex; align-items: flex-start; gap: 0.8rem;
+        }
+        .value-dot {
+            width: 8px; height: 8px; background: var(--rose);
+            border-radius: 50%; margin-top: 6px; flex-shrink: 0;
+        }
+        .value-item span { font-size: 0.8rem; letter-spacing: 0.05em; color: var(--charcoal); }
+
+        /* ─── FEATURES STRIP ─── */
+        .features {
+            background: var(--charcoal);
+            display: grid; grid-template-columns: repeat(4,1fr);
+            padding: 60px 5%;
+        }
+        .feature-item {
+            text-align: center; padding: 2rem;
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+        .feature-item:last-child { border-right: none; }
+        .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .feature-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem; color: white;
+            font-weight: 300; margin-bottom: 0.6rem;
+        }
+        .feature-item p { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+        /* ─── LOOKBOOK / EDITORIAL ─── */
+        #lookbook { padding: 120px 5%; background: var(--dark); }
+        #lookbook .section-title { color: white; }
+        #lookbook .section-eyebrow { color: var(--sage); }
+
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1rem;
+            max-width: 1300px; margin: 4rem auto 0;
+        }
+        .look-item { position: relative; overflow: hidden; cursor: pointer; }
+        .look-item img {
+            width: 100%; height: 380px;
+            object-fit: cover; object-position: top;
+            display: block;
+            transition: transform 0.7s ease;
+            filter: brightness(0.88);
+        }
+        .look-item:hover img { transform: scale(1.05); filter: brightness(1); }
+        .look-item:first-child { grid-row: 1 / 3; }
+        .look-item:first-child img { height: 100%; min-height: 780px; }
+
+        .look-caption {
+            position: absolute; bottom: 1.5rem; left: 1.5rem;
+            color: white;
+        }
+        .look-caption span {
+            font-size: 0.6rem; letter-spacing: 0.2em;
+            text-transform: uppercase; opacity: 0.7;
+        }
+        .look-caption p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem; font-weight: 300; margin-top: 0.2rem;
+        }
+
+        /* ─── PROMO BANNER ─── */
+        .promo-banner {
+            background: var(--rose);
+            padding: 80px 5%;
+            display: flex; align-items: center;
+            justify-content: space-between; gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .promo-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 300; color: white; line-height: 1.1;
+        }
+        .promo-text h2 em { font-style: italic; }
+        .promo-text p { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin-top: 0.8rem; font-weight: 300; }
+        .promo-code {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 1rem 2rem; text-align: center;
+        }
+        .promo-code span { display: block; color: rgba(255,255,255,0.7); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+        .promo-code strong { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: white; letter-spacing: 0.1em; }
+
+        /* ─── CONTACT ─── */
+        #contact { padding: 120px 5%; background: var(--blush); }
+        .contact-wrap {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 6rem; max-width: 1100px; margin: 0 auto; align-items: start;
+        }
+        .contact-info .section-title { margin-bottom: 2rem; }
+        .contact-info p {
+            font-size: 0.9rem; color: var(--moss); font-weight: 300;
+            line-height: 1.9; margin-bottom: 2rem;
+        }
+        .contact-detail {
+            display: flex; gap: 1rem; align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+        .contact-detail-icon {
+            width: 40px; height: 40px; background: var(--sage);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; border-radius: 50%;
+        }
+        .contact-detail-icon svg { width: 18px; stroke: white; }
+        .contact-detail-text p { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss); opacity: 0.7; }
+        .contact-detail-text strong { font-size: 0.9rem; }
+
+        .contact-form { display: grid; gap: 1.2rem; }
+        .form-group { display: grid; gap: 0.5rem; }
+        .form-group label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--moss); }
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--sand); background: white;
+            font-family: 'Jost', sans-serif; font-size: 0.88rem;
+            color: var(--charcoal); transition: border-color 0.3s;
+            outline: none; width: 100%;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--rose);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--dark); color: white;
+            padding: 80px 5% 40px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem; margin-bottom: 4rem;
+        }
+        .footer-brand .logo { color: white; font-size: 1.4rem; }
+        .footer-brand .logo span { color: var(--rose); }
+        .footer-brand p {
+            margin-top: 1.5rem; font-size: 0.82rem;
+            color: rgba(255,255,255,0.45); font-weight: 300; line-height: 1.9;
+        }
+        .footer-social { display: flex; gap: 1rem; margin-top: 2rem; }
+        .footer-social a {
+            width: 38px; height: 38px;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.5); font-size: 0.7rem;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .footer-social a:hover { background: var(--rose); border-color: var(--rose); color: white; }
+
+        .footer-col h4 {
+            font-size: 0.68rem; letter-spacing: 0.25em;
+            text-transform: uppercase; color: rgba(255,255,255,0.5);
+            margin-bottom: 1.8rem;
+        }
+        .footer-col ul { list-style: none; display: grid; gap: 0.9rem; }
+        .footer-col ul a {
+            color: rgba(255,255,255,0.65); font-size: 0.82rem;
+            text-decoration: none; font-weight: 300; transition: color 0.3s;
+        }
+        .footer-col ul a:hover { color: var(--rose); }
+
+        .footer-newsletter {}
+        .footer-newsletter h4 {
+            font-size: 0.68rem; letter-spacing: 0.25em;
+            text-transform: uppercase; color: rgba(255,255,255,0.5);
+            margin-bottom: 1.8rem;
+        }
+        .footer-newsletter p { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 1.2rem; }
+        .newsletter-form { display: flex; }
+        .newsletter-form input {
+            flex: 1; padding: 0.9rem 1.2rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: white; font-family: 'Jost', sans-serif;
+            font-size: 0.8rem; outline: none;
+            border-right: none;
+        }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+        .newsletter-form button {
+            background: var(--rose); border: none;
+            padding: 0.9rem 1.2rem; cursor: pointer;
+            color: white; font-family: 'Jost', sans-serif;
+            font-size: 0.65rem; letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+        .newsletter-form button:hover { background: var(--sage); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-bottom p { font-size: 0.7rem; color: rgba(255,255,255,0.3); }
+        .footer-bottom-links { display: flex; gap: 2rem; }
+        .footer-bottom-links a {
+            font-size: 0.7rem; color: rgba(255,255,255,0.3);
+            text-decoration: none; transition: color 0.3s;
+        }
+        .footer-bottom-links a:hover { color: var(--rose); }
+
+        /* ─── MODAL KERANJANG ─── */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55); z-index: 3000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+
+        .modal-box {
+            background: white; width: 90%; max-width: 480px;
+            padding: 3.5rem; position: relative; text-align: center;
+            animation: modalIn 0.35s cubic-bezier(0.4,0,0.2,1);
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem; font-weight: 300; margin-bottom: 0.8rem;
+        }
+        .modal-text { font-size: 0.88rem; color: var(--moss); font-weight: 300; margin-bottom: 2.5rem; line-height: 1.8; }
+        .modal-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: none; border: none; cursor: pointer;
+            font-size: 1.4rem; color: var(--moss); transition: color 0.3s;
+        }
+        .modal-close:hover { color: var(--rose); }
+
+        /* ─── SIZE SELECTOR ─── */
+        .size-selector { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap; }
+        .size-btn {
+            padding: 0.4rem 0.9rem; border: 1px solid var(--sand);
+            background: none; cursor: pointer; font-size: 0.72rem;
+            font-family: 'Jost', sans-serif; transition: all 0.3s;
+        }
+        .size-btn.active, .size-btn:hover {
+            background: var(--charcoal); border-color: var(--charcoal); color: white;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            #home { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .hero-left { padding: 80px 5%; min-height: calc(100vh - 78px); justify-content: center; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .category-grid { grid-template-columns: 1fr 1fr; }
+            .cat-card:first-child img, .cat-card img { height: 300px; }
+            #about { grid-template-columns: 1fr; gap: 4rem; }
+            .about-accent, .about-stats { display: none; }
+            .features { grid-template-columns: repeat(2,1fr); }
+            .lookbook-grid { grid-template-columns: 1fr 1fr; }
+            .look-item:first-child { grid-row: auto; }
+            .look-item:first-child img, .look-item img { min-height: unset; height: 280px; }
+            .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .products-grid { grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+            .category-grid { grid-template-columns: 1fr; }
+            .features { grid-template-columns: 1fr; }
+            .lookbook-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .promo-banner { flex-direction: column; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo">JELITA <span>KENCANA</span></div>
+    <div class="loader-bar"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <a href="#" class="logo">JELITA  <span>KENCANA</span></a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Koleksi</a></li>
+        <li><a href="#kategori">Kategori</a></li>
+        <li><a href="#about">Filosofi</a></li>
+        <li><a href="#lookbook">Lookbook</a></li>
+        <li><a href="#contact">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="cart-btn" id="cart-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+    <div class="hero-left">
+        <p class="hero-tag">New Collection 2026</p>
+        <h1 class="hero-title">
+            Busana <em>Elegan</em><br>Untuk Wanita<br>Modern
+        </h1>
+        <p class="hero-desc">Koleksi busana premium yang memadukan keanggunan desain kontemporer dengan kenyamanan bahan alami pilihan. Dirancang untuk wanita yang menghargai estetika dan kualitas.</p>
+        <div class="hero-cta">
+            <a href="#products" class="btn-primary">Lihat Koleksi</a>
+            <a href="#lookbook" class="btn-ghost">Lookbook</a>
+        </div>
+    </div>
+    <div class="hero-right">
+        <img src="layar awal.jpeg" alt="JELITA KENCANA Fashion">
+        <div class="hero-overlay">
+            <p>Koleksi Unggulan</p>
+            <strong>Jelita Kencana</strong>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span>Busana Premium</span><span class="marquee-dot">✦</span>
+        <span>Handcrafted in Indonesia</span><span class="marquee-dot">✦</span>
+        <span>Sustainable Fashion</span><span class="marquee-dot">✦</span>
+        <span>Kualitas Terjamin</span><span class="marquee-dot">✦</span>
+        <span>Desain Eksklusif</span><span class="marquee-dot">✦</span>
+        <span>Free Ongkir Seluruh Indonesia</span><span class="marquee-dot">✦</span>
+        <span>Busana Premium</span><span class="marquee-dot">✦</span>
+        <span>Handcrafted in Indonesia</span><span class="marquee-dot">✦</span>
+        <span>Sustainable Fashion</span><span class="marquee-dot">✦</span>
+        <span>Kualitas Terjamin</span><span class="marquee-dot">✦</span>
+        <span>Desain Eksklusif</span><span class="marquee-dot">✦</span>
+        <span>Free Ongkir Seluruh Indonesia</span><span class="marquee-dot">✦</span>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+    <div class="section-header" style="max-width:1300px;margin-left:auto;margin-right:auto;">
+        <div>
+            <p class="section-eyebrow">Pilihan Terbaik</p>
+            <h2 class="section-title">Best <em>Sellers</em></h2>
+        </div>
+        <a href="#kategori" class="section-link">Lihat Semua →</a>
+    </div>
+    <div class="products-grid">
+
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="product-badge">New</span>
+                <img src="Amara shirt.jpeg" alt="Amara Shirt">
+                <div class="product-actions">
+                    <button class="btn-add" onclick="openProductModal('Amara Shirt', 285000)">+ Keranjang</button>
+                    <button class="btn-wish">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <p class="product-category">Shirt</p>
+            <h3 class="product-name">Amara</h3>
+            <span class="product-price">Rp 285.000</span>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="product-badge" style="background:var(--gold);">Sale</span>
+                <img src="Jelita pants.jpeg" alt="Pants">
+                <div class="product-actions">
+                    <button class="btn-add" onclick="openProductModal('Jelita pants', 320000)">+ Keranjang</button>
+                    <button class="btn-wish">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <p class="product-category">Pants</p>
+            <h3 class="product-name">Jelita Pants</h3>
+            <span class="product-price">
+                <span class="price-original">Rp 420.000</span>Rp 320.000
+            </span>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <img src="Nadira pants.jpeg" alt="Pants">
+                <div class="product-actions">
+                    <button class="btn-add" onclick="openProductModal('Nadira pants', 195000)">+ Keranjang</button>
+                    <button class="btn-wish">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <p class="product-category">Pants</p>
+            <h3 class="product-name">Nadira Pants</h3>
+            <span class="product-price">Rp 195.000</span>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="product-badge">Exclusive</span>
+                <img src="Polka pants.jpeg" alt="Pants">
+                <div class="product-actions">
+                    <button class="btn-add" onclick="openProductModal('Polka pants', 375000)">+ Keranjang</button>
+                    <button class="btn-wish">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <p class="product-category">Pants</p>
+            <h3 class="product-name">Polka pants</h3>
+            <span class="product-price">Rp 375.000</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- KATEGORI -->
+<section id="kategori">
+    <div style="max-width:1300px;margin:0 auto 3.5rem;">
+        <p class="section-eyebrow">Jelajahi</p>
+        <h2 class="section-title">Kategori <em>Koleksi</em></h2>
+    </div>
+    <div class="category-grid" style="max-width:1300px;margin:0 auto;">
+        <div class="cat-card">
+            <img src="layar.jpeg" alt="Kebaya">
+            <div class="cat-overlay">
+                <span>12 Produk</span>
+                <h3>Shirt & Pants</h3>
+                <a href="#">Lihat Koleksi →</a>
+            </div>
+        </div>
+        <div class="cat-sub-grid">
+            <div class="cat-card">
+                <img src="baju.jpeg" alt="Gamis">
+                <div class="cat-overlay">
+                    <span>8 Produk</span>
+                    <h3>Blouse</h3>
+                    <a href="#">Lihat Koleksi →</a>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="rok.jpeg" alt="Dress">
+                <div class="cat-overlay">
+                    <span>15 Produk</span>
+                    <h3>Skirt</h3>
+                    <a href="#">Lihat Koleksi →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-img-wrap">
+        <img src="bajuuuuu.jpeg" alt="About JELITA KENCANA">
+        <div class="about-accent"></div>
+        <div class="about-stats">
+            <strong>8+</strong>
+            <p>Tahun Pengalaman</p>
+        </div>
+    </div>
+    <div class="about-text">
+        <p class="section-eyebrow">Tentang Kami</p>
+        <h2 class="section-title">Filosofi <em>Kami</em></h2>
+        <p>Jelita Kencana melambangkan perempuan yang indah bukan hanya dari penampilan, tetapi dari hati dan cara ia menjalani hidup. “Jelita” adalah kelembutan, kehangatan, dan keanggunan, sementara “Kencana” adalah simbol nilai yang tinggi—seperti emas yang tetap berkilau dan berharga seiring waktu. </p>
+        <p>Filosofi ini percaya bahwa setiap perempuan sudah memiliki cahayanya sendiri, tidak perlu sempurna atau membandingkan diri dengan siapa pun. Ia cukup menjadi dirinya sendiri—lembut namun kuat, sederhana namun bermakna, dan tetap bersinar dengan caranya sendiri.</p>
+        <div class="values-list">
+            <div class="value-item"><div class="value-dot"></div><span>Bahan Premium Pilihan</span></div>
+            <div class="value-item"><div class="value-dot"></div><span>Desain Kontemporer</span></div>
+            <div class="value-item"><div class="value-dot"></div><span>Ramah Lingkungan</span></div>
+            <div class="value-item"><div class="value-dot"></div><span>Mendukung Pengrajin Lokal</span></div>
+            <div class="value-item"><div class="value-dot"></div><span>Kualitas Terjamin</span></div>
+            <div class="value-item"><div class="value-dot"></div><span>Ukuran Inklusif</span></div>
+        </div>
+        <a href="#products" class="btn-primary">Jelajahi Koleksi</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+    <div class="feature-item">
+        <div class="feature-icon">🧵</div>
+        <h3>Bahan Premium</h3>
+        <p>Seleksi ketat bahan berkualitas tinggi dari sumber terpercaya.</p>
+    </div>
+    <div class="feature-item">
+        <div class="feature-icon">✂️</div>
+        <h3>Handcrafted</h3>
+        <p>Dijahit tangan oleh pengrajin berpengalaman dengan teliti.</p>
+    </div>
+    <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <h3>Eco-Friendly</h3>
+        <p>Proses produksi ramah lingkungan, mendukung masa depan lebih baik.</p>
+    </div>
+    <div class="feature-item">
+        <div class="feature-icon">📦</div>
+        <h3>Free Ongkir</h3>
+        <p>Gratis ongkos kirim ke seluruh Indonesia untuk pembelian di atas Rp 200k.</p>
+    </div>
+</div>
+
+<!-- LOOKBOOK -->
+<section id="lookbook">
+    <div style="max-width:1300px;margin:0 auto;">
+        <p class="section-eyebrow">Inspirasi Gaya</p>
+        <h2 class="section-title" style="color:white;">Our <em style="color:var(--rose);">Lookbook</em></h2>
+    </div>
+    <div class="lookbook-grid">
+        <div class="look-item">
+            <img src="1.jpeg" alt="Look 1">
+            <div class="look-caption">
+                <span>Koleksi Mekar dicahaya</span>
+                <p>Evening Bloom</p>
+            </div>
+        </div>
+        <div class="look-item">
+            <img src="2.jpeg" alt="Look 2">
+            <div class="look-caption">
+                <span>Koleksi hangat di ujung senja</span>
+                <p>Gentle Living</p>
+            </div>
+        </div>
+        <div class="look-item">
+            <img src="3.jpeg" alt="Look 3">
+            <div class="look-caption">
+                <span>Koleksi Manis yang berani</span>
+                <p>Elegant Motion</p>
+            </div>
+        </div>
+        <div class="look-item">
+            <img src="4.jpeg" alt="Look 4">
+            <div class="look-caption">
+                <span>Koleksi Merona</span>
+                <p>Serene Moments</p>
+            </div>
+        </div>
+        <div class="look-item">
+            <img src="5.jpeg" alt="Look 5">
+            <div class="look-caption">
+                <span>Koleksi Kencana</span>
+                <p>Grace at Work</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+    <div class="promo-text">
+        <h2>Dapatkan <em>Diskon 20%</em><br>Untuk Pembelian Pertama</h2>
+        <p>Gunakan kode promo berikut saat checkout dan nikmati penghematan spesial.</p>
+    </div>
+    <div class="promo-code">
+        <span>Kode Promo</span>
+        <strong>JELITA 20</strong>
+    </div>
+    <a href="#products" class="btn-primary" style="background:white;color:var(--charcoal);border-color:white;">Belanja Sekarang</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div style="max-width:1100px;margin:0 auto 4rem;text-align:center;">
+        <p class="section-eyebrow">Kami Siap Membantu</p>
+        <h2 class="section-title">Hubungi <em>Kami</em></h2>
+    </div>
+    <div class="contact-wrap">
+        <div class="contact-info">
+            <p>Konsultasikan pilihan busana Anda bersama tim kami. Kami dengan senang hati membantu Anda menemukan busana yang sempurna untuk setiap momen spesial.</p>
+            <div class="contact-detail">
+                <div class="contact-detail-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                    </svg>
+                </div>
+                <div class="contact-detail-text">
+                    <p>WhatsApp / Telepon</p>
+                    <strong>+62 857-5987-5570</strong>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <div class="contact-detail-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                </div>
+                <div class="contact-detail-text">
+                    <p>Email</p>
+                    <strong>tinaandriani568@gmail.com</strong>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <div class="contact-detail-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                </div>
+                <div class="contact-detail-text">
+                    <p>Alamat Showroom</p>
+                    <strong>Jl. sukajadi, cipedes, pasteur</strong>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-group">
+                    <label>No. WhatsApp</label>
+                    <input type="tel" placeholder="+62 8xx-xxxx-xxxx">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="email@contoh.com">
+            </div>
+            <div class="form-group">
+                <label>Kebutuhan</label>
+                <select>
+                    <option>Pilih kategori pertanyaan...</option>
+                    <option>Konsultasi Produk</option>
+                    <option>Pertanyaan Ukuran</option>
+                    <option>Status Pesanan</option>
+                    <option>Kemitraan</option>
+                    <option>Lainnya</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pesan</label>
+                <textarea rows="5" placeholder="Tuliskan pertanyaan atau kebutuhan Anda..."></textarea>
+            </div>
+            <button class="btn-primary" style="border:none;cursor:pointer;text-align:center;" onclick="showToast()">Kirim Pesan</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo">JELITA  <span>KENCANA</span></a>
+            <p>Menghadirkan busana premium yang memadukan keanggunan tradisi Indonesia dengan estetika modern untuk wanita masa kini.</p>
+            <div class="footer-social">
+                <a href="#">IG</a>
+                <a href="#">TK</a>
+                <a href="#">WA</a>
+                <a href="#">FB</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Koleksi</h4>
+            <ul>
+                <li><a href="#">Shirt & Pants</a></li>
+                <li><a href="#">Blouse</a></li>
+                <li><a href="#">Skirt</a></li>
+                <li><a href="#">Top</a></li>
+                <li><a href="#">Croptop</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informasi</h4>
+            <ul>
+                <li><a href="#">Tentang Kami</a></li>
+                <li><a href="#">Panduan Ukuran</a></li>
+                <li><a href="#">Cara Pemesanan</a></li>
+                <li><a href="#">Kebijakan Return</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Daftar dan dapatkan promo eksklusif serta informasi koleksi terbaru.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Email Anda...">
+                <button>Daftar</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 JELITA KENCANA. All Rights Reserved.</p>
+        <div class="footer-bottom-links">
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL PRODUK -->
+<div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-icon">🛍️</div>
+        <h3 class="modal-title" id="modal-product-name"></h3>
+        <p class="modal-text" id="modal-product-price"></p>
+        <div>
+            <p style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--moss);margin-bottom:0.8rem;">Pilih Ukuran</p>
+            <div class="size-selector">
+                <button class="size-btn" onclick="selectSize(this)">S</button>
+                <button class="size-btn active" onclick="selectSize(this)">M</button>
+                <button class="size-btn" onclick="selectSize(this)">L</button>
+                <button class="size-btn" onclick="selectSize(this)">XL</button>
+                <button class="size-btn" onclick="selectSize(this)">XXL</button>
+            </div>
+        </div>
+        <button class="btn-primary" style="border:none;cursor:pointer;width:100%;" onclick="confirmAdd()">Tambahkan ke Keranjang</button>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="
+    position:fixed; bottom:2rem; right:2rem;
+    background:var(--charcoal); color:white;
+    padding:1rem 1.8rem; font-size:0.82rem;
+    letter-spacing:0.05em; z-index:9999;
+    transform:translateY(100px); opacity:0;
+    transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+    max-width:320px;
+">Pesan berhasil terkirim! Tim kami akan segera menghubungi Anda. 💬</div>
+
+<script>
+    // LOADER
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+        }, 1800);
+    });
+
+    // NAVBAR SCROLL
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // CART
+    let cartCount = 0;
+    let currentProduct = { name: '', price: 0 };
+
+    function openProductModal(name, price) {
+        currentProduct = { name, price };
+        document.getElementById('modal-product-name').innerText = name;
+        document.getElementById('modal-product-price').innerText = `Harga: Rp ${price.toLocaleString('id-ID')}`;
+        document.getElementById('product-modal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('product-modal').classList.remove('active');
+    }
+
+    function confirmAdd() {
+        cartCount++;
+        document.getElementById('cart-badge').innerText = cartCount;
+        closeModal();
+        showToast(`${currentProduct.name} ditambahkan ke keranjang! 🛍️`);
+    }
+
+    function selectSize(el) {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg || toast.innerText;
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.transform = 'translateY(100px)';
+            toast.style.opacity = '0';
+        }, 3500);
+    }
+
+    // Close modal on overlay click
+    document.getElementById('product-modal').addEventListener('click', function(e) {
+        if(e.target === this) closeModal();
+    });
+</script>
+
+</body>
+</html>
